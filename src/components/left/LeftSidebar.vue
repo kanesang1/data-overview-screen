@@ -27,7 +27,12 @@ const sourceDefinitions: Array<{ name: string; key: keyof DataSourceData }> = [
 ]
 const sourceLegend = ref(sourceDefinitions.map((item) => ({ ...item, value: 0 })))
 const sourceColors = [['#2d95f5', '#207edb'], ['#4857d1', '#3339b5'], ['#a144dc', '#7a2bb5']]
-const createSourceSeriesData = () => sourceLegend.value.map((item, index) => ({ name: item.key, value: item.value, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: sourceColors[index][0] }, { offset: 1, color: sourceColors[index][1] }]) } }))
+const createSourceSeriesData = () => sourceLegend.value.map((item, index) => ({
+  name: item.key,
+  value: item.value,
+  tooltip: { show: item.value !== 0 },
+  itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: sourceColors[index][0] }, { offset: 1, color: sourceColors[index][1] }]) },
+}))
 const sourceOption = shallowRef<EChartsOption>({
   tooltip: {
     trigger: 'item', backgroundColor: 'rgba(5, 21, 45, .94)', borderColor: '#2c8fdb', textStyle: { color: '#dff4ff' },

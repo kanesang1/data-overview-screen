@@ -2,18 +2,18 @@
   "common": {
     "qualityDimensions": {
       "fieldLabels": {
-        "waveformScore": "波形完备性",
-        "targetScore": "目标完备性",
-        "clutterScore": "杂波完备性",
-        "sceneScore": "场景完备性",
-        "climateScore": "气候完备性"
+        "waveformScore": "波形完备度",
+        "targetScore": "目标完备度",
+        "clutterScore": "杂波完备度",
+        "sceneScore": "场景完备度",
+        "climateScore": "气候完备度"
       },
       "fieldUnits": {
-        "waveformScore": "分",
-        "targetScore": "分",
-        "clutterScore": "分",
-        "sceneScore": "分",
-        "climateScore": "分"
+        "waveformScore": "%",
+        "targetScore": "%",
+        "clutterScore": "%",
+        "sceneScore": "%",
+        "climateScore": "%"
       }
     },
     "dataSources": {
@@ -32,9 +32,9 @@
     "platform": "管理平台"
   },
   "leftTop": {
-    "title": "数据质量评价",
-    "dimensionTitle": "综合评分",
-    "dimensionUnit": "分"
+    "title": "数据资源完备性",
+    "dimensionTitle": "综合进展",
+    "dimensionUnit": "%"
   },
   "leftBottom": {
     "title": "数据资产来源",

@@ -5,7 +5,14 @@ export interface DatasetAssetUsageSummary {
   totalCount: number
   monthUsageCount: number
   activeCount: number
-  topByUsage: Array<{ id: string; name: string; usageCount: number; updatedAt: string }>
+  topByUsage: Array<{
+    id: string
+    name: string
+    usageCount: number
+    updatedAt: string
+    /** 应用场景；兼容后端字段尚未上线的过渡阶段。 */
+    applicationScenario?: string
+  }>
 }
 
 export const getDatasetAssetUsageSummary = () =>

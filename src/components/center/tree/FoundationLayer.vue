@@ -1,4 +1,4 @@
-<!-- 基础数据层：展示应用场景与基础数据节点，并管理弧形排布和详情提示。 -->
+<!-- 基础数据层：展示应用场景与基础数据节点，并管理弧形排布。 -->
 <script setup lang="ts">
 import { ref } from 'vue'
 import nodeBaseActive from '@/assets/img/center/tree/node-base-active.png'
@@ -8,7 +8,6 @@ import type { TreeNode } from '../types'
 import { getArcStyle, type ArcLayout } from './arc-layout'
 import { getFoundationIconIndex } from './foundation-icon-order'
 import { dashboardLabels } from '@/config/dashboard-labels'
-import NodeDataTooltip from './components/NodeDataTooltip.vue'
 
 const props = defineProps<{ scenarioNodes: TreeNode[]; foundationNodes: TreeNode[] }>()
 
@@ -84,7 +83,6 @@ const getFoundationArcStyle = (index: number, count: number) => {
 <template>
   <section
     class="tree-layer"
-    :class="{ 'has-active-tooltip': selectedFoundationId !== null }"
     :aria-label="dashboardLabels.centerTree.foundation.title"
   >
     <h2 class="layer-title layer-title--foundation">{{ dashboardLabels.centerTree.foundation.title }}</h2>
@@ -113,7 +111,7 @@ const getFoundationArcStyle = (index: number, count: number) => {
       v-for="(node, index) in foundationNodes"
       :key="`foundation-${node.id}`"
       class="tree-node foundation-node"
-      :class="{ 'is-active': selectedFoundationId === node.id, 'has-tooltip': selectedFoundationId === node.id }"
+      :class="{ 'is-active': selectedFoundationId === node.id }"
       :style="getFoundationArcStyle(index, foundationNodes.length)"
       type="button"
       :aria-pressed="selectedFoundationId === node.id"
@@ -129,14 +127,11 @@ const getFoundationArcStyle = (index: number, count: number) => {
         <img class="foundation-icon" :src="node.icon" :style="getFoundationIconStyle(index)" alt="" />
       </span>
       <span class="node-label">{{ node.label }}</span>
-      <span class="node-metric"><b>{{ node.value }}</b><small>{{ node.unit }}</small></span>
-      <NodeDataTooltip v-if="node.tooltip" :data="node.tooltip" />
     </button>
   </section>
 </template>
 
 <style scoped>
-.tree-layer.has-active-tooltip { z-index: 300; }
 .scenario-node { position: absolute; top: 45.2%; width: 12%; padding: 0; border: 0; color: inherit; text-align: center; background: transparent; cursor: pointer; font-family: inherit; outline: none; }
 .scenario-visual { position: relative; display: block; width: 7.2937cqw; height: 4.9904cqw; margin: 0 auto; }
 .scenario-base { position: absolute; left: 50%; bottom: -.6718cqw; width: 7.2937cqw; height: 4.9904cqw; transform: translateX(-50%); object-fit: contain; }
@@ -156,11 +151,6 @@ const getFoundationArcStyle = (index: number, count: number) => {
 .foundation-node.is-active .foundation-visual { filter: brightness(1.18) drop-shadow(0 0 .8637cqw rgba(81,218,255,.8)); }
 .foundation-node.is-active .foundation-icon { filter: brightness(1.5); }
 .foundation-node .node-label { margin-top: -.3839cqw; color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: 1; }
-.foundation-node .node-metric { margin-top: -.3919cqw; }
-.foundation-node .node-metric b { color: rgba(149,229,255,.80); font-size: 1.5355cqw; font-weight: 700; }
-.foundation-node .node-metric small { color: rgba(255,255,255,.60); font-size: 1.1516cqw; font-weight: 400; }
 .foundation-node.is-active .node-label { color: #fff; font-weight: 700; }
-.foundation-node.is-active .node-metric b { color: #95e5ff; }
 .foundation-node.is-active { z-index: 40; }
-.foundation-node.has-tooltip :deep(.node-data-tooltip) { display: block; transform: translateX(-50%) rotate(calc(-1 * var(--foundation-rotation, 0deg))); }
 </style>

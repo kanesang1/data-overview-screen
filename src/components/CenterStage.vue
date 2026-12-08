@@ -3,8 +3,6 @@ import { onMounted, ref } from 'vue'
 import { getDataOverview, getDatasetPreview } from '@/api'
 import type { DataOverviewData, DatasetPreviewItem } from '@/api'
 import metricOne from '@/assets/img/center/total-view-icon/overview-metric-01.svg'
-import metricTwo from '@/assets/img/center/total-view-icon/overview-metric-02.svg'
-import metricThree from '@/assets/img/center/total-view-icon/overview-metric-03.svg'
 import metricFour from '@/assets/img/center/total-view-icon/overview-metric-04.svg'
 import architectureBackground from '@/assets/img/center/tree/architecture-background.png'
 import foundationIconOne from '@/assets/img/center/tree/three/Vector.svg'
@@ -39,14 +37,16 @@ const foundationIcons = [
 const metrics = ref<MetricCard[]>([])
 const serviceNodes = ref<TreeNode[]>([])
 
+const formatMetricValue = (value: unknown) => value === null || value === undefined || value === ''
+  ? '--'
+  : String(value)
+
 const mapOverviewMetrics = (data: DataOverviewData): MetricCard[] => {
   const { fieldLabels, fieldUnits } = dashboardLabels.centerOverview
 
   return [
-    { label: fieldLabels.totalCnt, value: String(data.totalCnt), unit: fieldUnits.totalCnt, icon: metricOne },
-    { label: fieldLabels.recordMom, value: String(data.recordMom), unit: fieldUnits.recordMom, icon: metricTwo },
-    { label: fieldLabels.totalTable, value: String(data.totalTable), unit: fieldUnits.totalTable, icon: metricThree },
-    { label: fieldLabels.totalSize, value: String(data.totalSize), unit: fieldUnits.totalSize, icon: metricFour },
+    { label: fieldLabels.totalCnt, value: formatMetricValue(data.totalCnt), unit: fieldUnits.totalCnt, icon: metricOne },
+    { label: fieldLabels.totalSize, value: formatMetricValue(data.totalSize), unit: fieldUnits.totalSize, icon: metricFour },
   ]
 }
 
@@ -71,6 +71,7 @@ const mapPreviewNode = (item: DatasetPreviewItem, index: number, type: 1 | 2 | 3
     const iconIndex = getFoundationIconIndex(index, itemCount)
     node.icon = foundationIcons[iconIndex % foundationIcons.length]
   }
+  if (type === 2) node.url = item.url
   if (type === 3) {
     const galleryConfig = dashboardLabels.centerTree.service.imageGalleries[index]
     node.gallery = galleryConfig ? {

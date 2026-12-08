@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { getDatasetAssetUsageSummary } from '@/api'
 import AssetUsageRanking from './AssetUsageRanking.vue'
-import type { AssetUsageItem } from './asset-usage-data'
+import { temporaryApplicationScenarios, type AssetUsageItem } from './asset-usage-data'
 import DataAssetChangeTrend from './DataAssetChangeTrend.vue'
 
 const usageItems = ref<AssetUsageItem[]>([])
@@ -15,8 +15,11 @@ async function loadUsageSummary() {
   try {
     const response = await getDatasetAssetUsageSummary()
     if (response.code !== 200) throw new Error(response.message || '加载失败')
-    usageItems.value = response.data.topByUsage.slice(0, 5).map(item => ({
-      id: item.id, assetName: item.name, usageCount: item.usageCount,
+    usageItems.value = response.data.topByUsage.slice(0, 5).map((item, index) => ({
+      id: item.id,
+      assetName: item.name,
+      usageCount: item.usageCount,
+      applicationScenario: item.applicationScenario || temporaryApplicationScenarios[index] || 'xxxxx',
     }))
   } catch {
     usageItems.value = []

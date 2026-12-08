@@ -85,6 +85,8 @@ export interface DatasetPreviewKeyItem {
 export interface DatasetPreviewItem {
   dataset_name: string
   dataset_cnt: number
+  /** 应用数据节点的跳转地址，使用完整的 HTTP(S) URL。 */
+  url?: string
   key_list: DatasetPreviewKeyItem[]
 }
 
@@ -92,10 +94,10 @@ export interface DatasetPreviewItem {
 export interface DataOverviewData {
   /** 数据记录总数。 */
   totalCnt: number
-  /** 数据记录月环比，单位：%。 */
-  recordMom: number
-  /** 数据表总数。 */
-  totalTable: number
+  /** 数据记录月环比，单位：%；中间顶部不再展示，后端可能不返回。 */
+  recordMom?: number
+  /** 数据表总数；中间顶部不再展示，后端可能不返回。 */
+  totalTable?: number
   /** 数据总容量，单位：TB。 */
   totalSize: number
   /** 数据质量综合评分。 */

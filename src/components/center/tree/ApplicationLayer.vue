@@ -149,6 +149,19 @@ const start = () => {
 
 const pause = () => { isPaused.value = true; stop() }
 const resume = () => { isPaused.value = false; start() }
+const navigateToNode = (node: TreeNode) => {
+  if (!node.url) return
+
+  try {
+    const target = new URL(node.url)
+    if (target.protocol !== 'http:' && target.protocol !== 'https:') {
+      throw new Error('Unsupported application URL protocol')
+    }
+    window.location.assign(target.href)
+  } catch {
+    window.alert('应用数据跳转地址无效')
+  }
+}
 
 onMounted(() => {
   if (layerElement.value) {
@@ -197,6 +210,7 @@ watch(() => props.nodes.length, (nodeCount) => {
       @mouseleave="selectedId = null"
       @focus="selectedId = node.id"
       @blur="selectedId = null"
+      @click="navigateToNode(node)"
     >
       <span class="application-visual">
         <img class="application-icon" :src="selectedId === node.id ? applicationNodeActive : applicationNodeDefault" alt="" />

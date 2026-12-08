@@ -11,6 +11,7 @@ export type TreeNode = {
   value?: string
   unit?: string
   icon?: string
+  url?: string
   tooltip?: {
     projectName: string
     projectCount: string | number

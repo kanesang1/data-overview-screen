@@ -37,6 +37,7 @@ const foundationArc: FoundationArcLayout = {
   centerLift: 1.8,
   centerLiftRadius: 0.5,
 }
+const centerNodeDrop = 1.2
 const selectedScenarioId = ref<number | null>(null)
 const selectedFoundationId = ref<number | null>(null)
 
@@ -72,9 +73,10 @@ const getFoundationArcStyle = (index: number, count: number) => {
     (getFoundationTop(nextProgress) - getFoundationTop(previousProgress)) * 8.5,
     (nextProgress - previousProgress) * (foundationArc.leftEnd - foundationArc.leftStart) * 10.42,
   ) * 180 / Math.PI
+  const isCenterNode = index === Math.floor((count - 1) / 2) || index === Math.ceil((count - 1) / 2)
   return {
     left: `${foundationArc.leftStart + (foundationArc.leftEnd - foundationArc.leftStart) * progress}%`,
-    top: `${getFoundationTop(progress)}%`,
+    top: `${getFoundationTop(progress) + (isCenterNode ? centerNodeDrop : 0)}%`,
     '--foundation-rotation': `${Math.max(-6, Math.min(6, tangentAngle * 0.35))}deg`,
   }
 }

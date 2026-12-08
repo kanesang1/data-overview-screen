@@ -157,7 +157,7 @@ const navigateToNode = (node: TreeNode) => {
     if (target.protocol !== 'http:' && target.protocol !== 'https:') {
       throw new Error('Unsupported application URL protocol')
     }
-    window.location.assign(target.href)
+    window.open(target.href, '_blank', 'noopener,noreferrer')
   } catch {
     window.alert('应用数据跳转地址无效')
   }

@@ -19,7 +19,7 @@ async function loadUsageSummary() {
       id: item.id,
       assetName: item.name,
       usageCount: item.usageCount,
-      applicationScenario: item.applicationScenario || temporaryApplicationScenarios[index] || 'xxxxx',
+      applicationScenarios: item.applicationScenarios || temporaryApplicationScenarios[index] || 'xxxxx',
     }))
   } catch {
     usageItems.value = []

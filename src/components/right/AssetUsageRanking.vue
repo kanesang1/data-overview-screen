@@ -38,7 +38,7 @@ const getScenarioPreview = (value: string) => {
             </td>
             <td class="asset-name" :title="item.assetName">{{ item.assetName }}</td>
             <td v-if="showUsageCount" class="usage-count">{{ item.usageCount }}</td>
-            <td class="application-scenario" :title="item.applicationScenario">{{ getScenarioPreview(item.applicationScenario) }}</td>
+            <td class="application-scenario" :title="item.applicationScenarios">{{ getScenarioPreview(item.applicationScenarios) }}</td>
           </tr>
         </tbody>
       </table>

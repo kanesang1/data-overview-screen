@@ -13,6 +13,8 @@ const props = withDefaults(defineProps<{ items?: readonly AssetUsageItem[]; load
 defineEmits<{ retry: [] }>()
 const rows = computed(() => props.items.slice(0, 5))
 const crowns = [goldCrown, silverCrown, bronzeCrown]
+// 使用次数暂不展示；恢复时只需将此开关改为 true。
+const showUsageCount = false
 const getScenarioPreview = (value: string) => {
   const characters = Array.from(value)
   return characters.length > 10 ? `${characters.slice(0, 10).join('')}…` : value
@@ -22,11 +24,11 @@ const getScenarioPreview = (value: string) => {
 <template>
   <PanelSection title="数据集资产使用" :icon="appIcon">
     <div class="asset-usage-content">
-      <table class="asset-usage-table" aria-label="数据集资产使用排名">
-        <colgroup><col class="rank-column" /><col class="name-column" /><col class="count-column" /><col class="scenario-column" /></colgroup>
-        <thead><tr><th scope="col">排名</th><th scope="col">资产名称</th><th scope="col">使用次数</th><th scope="col">应用场景</th></tr></thead>
+      <table class="asset-usage-table" :class="{ 'asset-usage-table--without-count': !showUsageCount }" aria-label="数据集资产使用排名">
+        <colgroup><col class="rank-column" /><col class="name-column" /><col v-if="showUsageCount" class="count-column" /><col class="scenario-column" /></colgroup>
+        <thead><tr><th scope="col">排名</th><th scope="col">资产名称</th><th v-if="showUsageCount" scope="col">使用次数</th><th scope="col">应用场景</th></tr></thead>
         <tbody>
-          <tr v-if="loading || error || !rows.length"><td colspan="4" class="usage-status" aria-live="polite">{{ loading ? '加载中…' : error || '暂无使用数据' }}<button v-if="error && !loading" type="button" @click="$emit('retry')">重试</button></td></tr>
+          <tr v-if="loading || error || !rows.length"><td :colspan="showUsageCount ? 4 : 3" class="usage-status" aria-live="polite">{{ loading ? '加载中…' : error || '暂无使用数据' }}<button v-if="error && !loading" type="button" @click="$emit('retry')">重试</button></td></tr>
           <tr v-for="(item, index) in rows" :key="item.id">
             <td class="rank-cell">
               <span v-if="index < 3" class="rank-medal" :class="'rank-medal--' + (index + 1)">
@@ -35,7 +37,7 @@ const getScenarioPreview = (value: string) => {
               <span v-else>{{ index + 1 }}</span>
             </td>
             <td class="asset-name" :title="item.assetName">{{ item.assetName }}</td>
-            <td class="usage-count">{{ item.usageCount }}</td>
+            <td v-if="showUsageCount" class="usage-count">{{ item.usageCount }}</td>
             <td class="application-scenario" :title="item.applicationScenario">{{ getScenarioPreview(item.applicationScenario) }}</td>
           </tr>
         </tbody>
@@ -52,6 +54,7 @@ const getScenarioPreview = (value: string) => {
 .name-column { width: 39%; }
 .count-column { width: 16%; }
 .scenario-column { width: 34%; }
+.asset-usage-table--without-count .scenario-column { width: 50%; }
 th, td { box-sizing: border-box; padding: 0 .104167vw; line-height: normal; }
 thead tr { height: 2.962963vh; background: #213354; box-shadow: 0 -.092593vh 0 0 rgba(0, 0, 0, .1) inset; }
 th { color: rgba(255, 255, 255, .6); text-align: center; font-size: .625vw; font-weight: 400; }

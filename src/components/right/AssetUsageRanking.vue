@@ -15,9 +15,12 @@ const rows = computed(() => props.items.slice(0, 5))
 const crowns = [goldCrown, silverCrown, bronzeCrown]
 // 使用次数暂不展示；恢复时只需将此开关改为 true。
 const showUsageCount = false
-const getScenarioPreview = (value: string) => {
+const textPreviewMaxLength = 13
+const getTextPreview = (value: string) => {
   const characters = Array.from(value)
-  return characters.length > 10 ? `${characters.slice(0, 10).join('')}…` : value
+  return characters.length > textPreviewMaxLength
+    ? `${characters.slice(0, textPreviewMaxLength).join('')}…`
+    : value
 }
 </script>
 
@@ -36,9 +39,9 @@ const getScenarioPreview = (value: string) => {
               </span>
               <span v-else>{{ index + 1 }}</span>
             </td>
-            <td class="asset-name" :title="item.assetName">{{ item.assetName }}</td>
+            <td class="asset-name" :title="item.assetName">{{ getTextPreview(item.assetName) }}</td>
             <td v-if="showUsageCount" class="usage-count">{{ item.usageCount }}</td>
-            <td class="application-scenario" :title="item.applicationScenarios">{{ getScenarioPreview(item.applicationScenarios) }}</td>
+            <td class="application-scenario" :title="item.applicationScenarios">{{ getTextPreview(item.applicationScenarios) }}</td>
           </tr>
         </tbody>
       </table>
@@ -51,10 +54,10 @@ const getScenarioPreview = (value: string) => {
 .asset-usage-content { box-sizing: border-box; width: 100%; height: 36.0185vh; padding: 1.481481vh .520833vw 0; }
 .asset-usage-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
 .rank-column { width: 11%; }
-.name-column { width: 39%; }
+.name-column { width: 44.5%; }
 .count-column { width: 16%; }
 .scenario-column { width: 34%; }
-.asset-usage-table--without-count .scenario-column { width: 50%; }
+.asset-usage-table--without-count .scenario-column { width: 44.5%; }
 th, td { box-sizing: border-box; padding: 0 .104167vw; line-height: normal; }
 thead tr { height: 2.962963vh; background: #213354; box-shadow: 0 -.092593vh 0 0 rgba(0, 0, 0, .1) inset; }
 th { color: rgba(255, 255, 255, .6); text-align: center; font-size: .625vw; font-weight: 400; }

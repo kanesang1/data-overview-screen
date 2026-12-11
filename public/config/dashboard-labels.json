@@ -2,18 +2,18 @@
   "common": {
     "qualityDimensions": {
       "fieldLabels": {
-        "waveformScore": "波形完备度",
-        "targetScore": "目标完备度",
-        "clutterScore": "杂波完备度",
-        "sceneScore": "场景完备度",
-        "climateScore": "气候完备度"
+        "waveformScore": "数据总量",
+        "targetScore": "试验场景",
+        "clutterScore": "海况等级",
+        "sceneScore": "干扰样式",
+        "climateScore": "目标类型"
       },
       "fieldUnits": {
-        "waveformScore": "%",
-        "targetScore": "%",
-        "clutterScore": "%",
-        "sceneScore": "%",
-        "climateScore": "%"
+        "waveformScore": "",
+        "targetScore": "",
+        "clutterScore": "",
+        "sceneScore": "",
+        "climateScore": ""
       }
     },
     "dataSources": {

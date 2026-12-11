@@ -62,7 +62,7 @@ const navigateToNode = (node: TreeNode) => {
 .tree-layer.has-active-tooltip { z-index: 200; }
 .application-visual { position: relative; display: block; width: 4.4146cqw; height: 4.1147cqw; margin: 0 auto; overflow: visible; transition: filter .25s ease; }
 .application-icon { display: block; width: 100%; height: 100%; object-fit: contain; }
-.application-node .node-label { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: rgba(255,255,255,.70); font-size: 1.2476cqw; font-weight: 400; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; transition: opacity .2s ease; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.application-node .node-label { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: rgba(255,255,255,.70); font-size: 1.2476cqw; font-weight: 400; line-height: 1.2; white-space: pre-line; overflow-wrap: anywhere; transition: opacity .2s ease; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .application-node.is-active .application-visual { filter: drop-shadow(0 0 .7678cqw #63dcff); }
 .application-node.is-active .node-label { color: #fff; font-weight: 700; }
 .application-node.is-active :deep(.node-data-tooltip) { display: block; }

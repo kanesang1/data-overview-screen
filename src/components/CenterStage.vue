@@ -70,10 +70,20 @@ const mapPreviewNode = (item: DatasetPreviewItem, index: number, type: 1 | 2 | 3
   }
   if (type === 1) {
     node.unit = dashboardLabels.centerTree.foundation.fieldUnits.datasetCnt
+    const quantityLabel = dashboardLabels.centerTree.foundation.fieldLabels.datasetCnt
+    const quantity = { key: quantityLabel, value: `${item.dataset_cnt} ${node.unit}` }
+    const details = node.tooltip?.items
+    if (details) {
+      const quantityIndex = details.findIndex(detail => detail.key === quantityLabel)
+      details.splice(quantityIndex < 0 ? details.length : quantityIndex, quantityIndex < 0 ? 0 : 1, quantity)
+    }
     const iconIndex = getFoundationIconIndex(index, itemCount)
     node.icon = foundationIcons[iconIndex % foundationIcons.length]
   }
-  if (type === 2) node.url = item.url
+  if (type === 2) {
+    node.label = node.label.replace(/\/n|\\n|\r\n?/g, '\n')
+    node.url = item.url
+  }
   if (type === 3) {
     const galleryConfig = dashboardLabels.centerTree.service.imageGalleries[index]
     node.gallery = galleryConfig ? {

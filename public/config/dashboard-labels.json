@@ -32,8 +32,8 @@
     "platform": "管理平台"
   },
   "leftTop": {
-    "title": "数据资源完备性",
-    "dimensionTitle": "综合进展",
+    "title": "数据资源建设进展",
+    "dimensionTitle": "建设进展",
     "dimensionUnit": "%"
   },
   "leftBottom": {
@@ -54,14 +54,14 @@
   "rightBottom": {
     "title": "数据资产变化",
     "fieldLabels": {
-      "changeCnt": "变更数量",
-      "changeRate": "变更率"
+      "changeCnt": "数据容量变化",
+      "changeRate": "TB级"
     },
     "fieldUnits": {
-      "changeCnt": "个",
-      "changeRate": "%"
+      "changeCnt": "TB",
+      "changeRate": "TB"
     },
-    "unitTitle": "单位(个)",
+    "unitTitle": "单位(TB)",
     "monthSuffix": "月"
   },
   "centerOverview": {
@@ -151,12 +151,12 @@
         "datasetCnt": "数据量"
       },
       "fieldUnits": {
-        "datasetCnt": "条"
+        "datasetCnt": "TB"
       }
     },
     "source": {
       "title": "数据来源",
-      "fieldUnit": "条"
+      "fieldUnit": "TB"
     }
   }
 }

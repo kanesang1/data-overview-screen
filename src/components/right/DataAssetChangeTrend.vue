@@ -12,20 +12,20 @@ const labels = {
   trend: dashboardLabels.rightBottom.title,
   trendUnit: dashboardLabels.rightBottom.unitTitle,
   dataVolume: dashboardLabels.rightBottom.fieldLabels.changeCnt,
-  growthRate: dashboardLabels.rightBottom.fieldLabels.changeRate,
+  capacityTier: dashboardLabels.rightBottom.fieldLabels.changeRate,
 }
 const trendOption = shallowRef<EChartsOption>({
   tooltip: { trigger: 'axis', backgroundColor: 'rgba(5, 21, 45, .94)', borderColor: '#2c8fdb', textStyle: { color: '#dff4ff' } },
-  legend: { show: false, selectedMode: true, data: [labels.dataVolume, labels.growthRate] },
+  legend: { show: false, selectedMode: true, data: [labels.dataVolume, labels.capacityTier] },
   grid: { top: '7%', right: '14%', bottom: '14%', left: '10%' },
   xAxis: { type: 'category', data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'], axisLine: { lineStyle: { color: '#526274' } }, axisLabel: { color: '#8ca0b4', fontSize: 10 } },
   yAxis: [
-    { type: 'value', min: 0, axisLine: { lineStyle: { color: 'rgba(255, 255, 255, .40)' } }, axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 11, fontWeight: 400 }, splitLine: { interval: (index: number) => index !== 0, lineStyle: { color: 'rgba(255, 255, 255, .40)', type: 'solid' } } },
-    { type: 'value', min: 0, max: 100, axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 10, formatter: (value: number) => `${value}${dashboardLabels.rightBottom.fieldUnits.changeRate}` }, splitLine: { show: false } },
+    { type: 'value', axisLine: { lineStyle: { color: 'rgba(255, 255, 255, .40)' } }, axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 11, fontWeight: 400 }, splitLine: { interval: (index: number) => index !== 0, lineStyle: { color: 'rgba(255, 255, 255, .40)', type: 'solid' } } },
+    { type: 'value', axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 10, formatter: (value: number) => `${value}${dashboardLabels.rightBottom.fieldUnits.changeRate}` }, splitLine: { show: false } },
   ],
   series: [
-    { name: labels.dataVolume, type: 'bar', data: [], barWidth: '32%', itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#117fec' }, { offset: 1, color: 'rgba(17, 127, 236, .2)' }]) } },
-    { name: labels.growthRate, type: 'line', yAxisIndex: 1, data: [], symbol: 'circle', symbolSize: 5, lineStyle: { color: '#00e8dc', width: 2 }, itemStyle: { color: '#061329', borderColor: '#00e8dc', borderWidth: 2 } },
+    { name: labels.dataVolume, type: 'bar', data: [], tooltip: { valueFormatter: value => `${value} ${dashboardLabels.rightBottom.fieldUnits.changeCnt}` }, barWidth: '32%', itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#117fec' }, { offset: 1, color: 'rgba(17, 127, 236, .2)' }]) } },
+    { name: labels.capacityTier, type: 'line', yAxisIndex: 1, data: [], tooltip: { valueFormatter: value => `${value} ${dashboardLabels.rightBottom.fieldUnits.changeRate}` }, symbol: 'circle', symbolSize: 5, lineStyle: { color: '#00e8dc', width: 2 }, itemStyle: { color: '#061329', borderColor: '#00e8dc', borderWidth: 2 } },
   ],
 })
 const trendXAxis = trendOption.value.xAxis as { axisLine: { lineStyle: { color: string } }; axisLabel: { color: string; fontSize: number; fontWeight?: number }; axisTick?: { show: boolean } }
@@ -38,7 +38,7 @@ const trendChart = ref<InstanceType<typeof EChart>>()
 const trendSelection = ref({ bar: true, line: true })
 const toggleTrend = (kind: 'bar' | 'line') => {
   trendSelection.value[kind] = !trendSelection.value[kind]
-  trendChart.value?.dispatchAction({ type: 'legendToggleSelect', name: kind === 'bar' ? labels.dataVolume : labels.growthRate })
+  trendChart.value?.dispatchAction({ type: 'legendToggleSelect', name: kind === 'bar' ? labels.dataVolume : labels.capacityTier })
 }
 
 const formatMonth = (month: string) => `${Number(month.slice(-2))}${dashboardLabels.rightBottom.monthSuffix}`
@@ -67,7 +67,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <PanelSection class="panel-section--secondary" :title="labels.trend" :icon="trendIcon"><div class="trend-area"><div class="trend-legend"><button :class="{ 'is-muted': !trendSelection.bar }" type="button" @click="toggleTrend('bar')"><i class="legend-bar" />{{ labels.dataVolume }}</button><button :class="{ 'is-muted': !trendSelection.line }" type="button" @click="toggleTrend('line')"><i class="legend-line" />{{ labels.growthRate }}</button></div><span class="trend-unit">{{ labels.trendUnit }}</span><div class="trend-chart"><EChart ref="trendChart" :option="trendOption" /></div></div></PanelSection>
+  <PanelSection class="panel-section--secondary" :title="labels.trend" :icon="trendIcon"><div class="trend-area"><div class="trend-legend"><button :class="{ 'is-muted': !trendSelection.bar }" type="button" @click="toggleTrend('bar')"><i class="legend-bar" />{{ labels.dataVolume }}</button><button :class="{ 'is-muted': !trendSelection.line }" type="button" @click="toggleTrend('line')"><i class="legend-line" />{{ labels.capacityTier }}</button></div><span class="trend-unit">{{ labels.trendUnit }}</span><div class="trend-chart"><EChart ref="trendChart" :option="trendOption" /></div></div></PanelSection>
 </template>
 
 <style scoped>

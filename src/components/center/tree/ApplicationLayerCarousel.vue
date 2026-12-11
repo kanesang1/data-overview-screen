@@ -226,7 +226,7 @@ watch(() => props.nodes.length, (nodeCount) => {
 .tree-layer.has-active-tooltip { z-index: 200; }
 .application-visual { position: relative; display: block; width: 4.4146cqw; height: 4.1147cqw; margin: 0 auto; overflow: visible; opacity: var(--node-opacity, 1); transition: filter .25s ease; }
 .application-icon { display: block; width: 100%; height: 100%; object-fit: contain; }
-.application-node .node-label { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; opacity: var(--node-opacity, 1); transition: opacity .2s ease; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.application-node .node-label { display: -webkit-box; min-height: 2.5em; overflow: hidden; color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; opacity: var(--node-opacity, 1); transition: opacity .2s ease; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .application-node.is-back-track .node-label { opacity: calc(var(--node-opacity, 1) * .58); }
 .application-node.is-back-track .application-icon { filter: brightness(.78) saturate(.72); }
 .application-node.is-active .application-visual { filter: drop-shadow(0 0 .7678cqw #63dcff); }

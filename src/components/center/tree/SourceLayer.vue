@@ -80,12 +80,12 @@ onMounted(async () => {
 .source-orb-background--active { width: 10.5566cqw; height: 10.5566cqw; opacity: 0; }
 .source-orb-active-core { position: absolute; z-index: 1; top: 50%; left: 50%; width: 8.4453cqw; height: 8.4453cqw; overflow: hidden; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; transition: opacity .12s ease; }
 .source-orb-active-core img { position: absolute; top: 50%; left: 50%; width: 14.4914cqw; height: 14.4914cqw; max-width: none; transform: translate(-50%, -50%); object-fit: contain; }
-.source-orb b { position: relative; z-index: 2; color: rgba(255,255,255,.80); text-align: center; font-size: 1.7274cqw; font-weight: 700; line-height: normal; }
-.source-orb small { position: relative; z-index: 2; color: rgba(255,255,255,.70); font-size: 1.1516cqw; font-weight: 400; line-height: normal; }
-.source-node .node-label { color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: normal; }
+.source-orb b { position: relative; z-index: 2; color: rgba(255,255,255,.80); text-align: center; font-size: calc(1.7274cqw * var(--dashboard-font-scale)); font-weight: 700; line-height: normal; }
+.source-orb small { position: relative; z-index: 2; color: rgba(255,255,255,.70); font-size: calc(1.1516cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
+.source-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
 .source-node.is-active .source-orb-background--default { opacity: 0; }
 .source-node.is-active .source-orb-background--active, .source-node.is-active .source-orb-active-core { opacity: 1; }
-.source-node.is-active .source-orb b { color: #fff; font-size: 1.9194cqw; }
+.source-node.is-active .source-orb b { color: #fff; font-size: calc(1.9194cqw * var(--dashboard-font-scale)); }
 .source-node.is-active .node-label { color: #fff; font-weight: 700; }
 @keyframes source-orb-breathe {
   0%, 100% { transform: translateY(.2879cqw) scale(.985); }

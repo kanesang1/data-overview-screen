@@ -139,7 +139,7 @@ const getFoundationArcStyle = (index: number, count: number) => {
 .scenario-base { position: absolute; left: 50%; bottom: -.6718cqw; width: 7.2937cqw; height: 4.9904cqw; transform: translateX(-50%); object-fit: contain; }
 .scenario-glow { position: absolute; z-index: 1; left: 50%; bottom: -.6718cqw; width: 6.334cqw; height: 5.2783cqw; transform: translateX(-50%); object-fit: contain; pointer-events: none; }
 .scenario-icon { position: absolute; z-index: 2; left: 50%; bottom: 1.3436cqw; width: 2.3033cqw; height: 2.3033cqw; transform: translateX(-50%); object-fit: contain; }
-.scenario-node .node-label { color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: normal; }
+.scenario-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
 .scenario-node.is-active .scenario-visual { filter: brightness(1.2) drop-shadow(0 0 .7678cqw rgba(82,219,255,.85)); }
 .scenario-node.is-active .scenario-icon { filter: brightness(1.4); }
 .scenario-node.is-active .node-label { color: #fff; font-weight: 700; }
@@ -152,7 +152,7 @@ const getFoundationArcStyle = (index: number, count: number) => {
 .foundation-icon { position: absolute; z-index: 2; left: 50%; bottom: 1.1516cqw; transform: translateX(-50%); object-fit: contain; }
 .foundation-node.is-active .foundation-visual { filter: brightness(1.18) drop-shadow(0 0 .8637cqw rgba(81,218,255,.8)); }
 .foundation-node.is-active .foundation-icon { filter: brightness(1.5); }
-.foundation-node .node-label { margin-top: -.3839cqw; color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: 1; }
+.foundation-node .node-label { margin-top: -.3839cqw; color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: 1; }
 .foundation-node.is-active .node-label { color: #fff; font-weight: 700; }
 .foundation-node.is-active { z-index: 40; }
 </style>

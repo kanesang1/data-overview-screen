@@ -31,7 +31,7 @@ defineProps<{
   padding: 1.5355cqw;
   border-radius: 1.1516cqw;
   color: #fff;
-  font-size: 1.3436cqw;
+  font-size: calc(1.3436cqw * var(--dashboard-font-scale));
   font-style: normal;
   font-weight: 400;
   line-height: normal;
@@ -46,7 +46,7 @@ defineProps<{
   display: block;
   margin-bottom: 1.1516cqw;
   color: #fff;
-  font-size: 1.5355cqw;
+  font-size: calc(1.5355cqw * var(--dashboard-font-scale));
   font-style: normal;
   font-weight: 600;
   line-height: normal;

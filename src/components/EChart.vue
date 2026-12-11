@@ -11,7 +11,24 @@ let tooltipIndex = -1
 let isMouseInside = false
 const TOOLTIP_INTERVAL = 2500
 
-const resize = () => chart?.resize()
+const updateChartFonts = () => {
+  if (!chart || !host.value) return
+
+  const fontSize = parseFloat(getComputedStyle(host.value).fontSize)
+  const axisFonts = (axis: EChartsOption['xAxis'] | EChartsOption['yAxis']) =>
+    (Array.isArray(axis) ? axis : [axis]).map(() => ({ axisLabel: { fontSize } }))
+
+  chart.setOption({
+    ...(props.option.xAxis && { xAxis: axisFonts(props.option.xAxis) }),
+    ...(props.option.yAxis && { yAxis: axisFonts(props.option.yAxis) }),
+    ...(props.option.tooltip && { tooltip: { textStyle: { fontSize: fontSize * 14 / 11 } } }),
+  })
+}
+
+const resize = () => {
+  chart?.resize()
+  updateChartFonts()
+}
 const dispatchAction = (payload: { type: string; [key: string]: unknown }) => chart?.dispatchAction(payload as never)
 defineExpose({ dispatchAction })
 
@@ -63,6 +80,7 @@ const handleMouseLeave = () => {
 const render = () => {
   if (!chart) return
   chart.setOption(props.option, { notMerge: true })
+  updateChartFonts()
   tooltipIndex = -1
   startTooltipCarousel()
 }
@@ -84,4 +102,10 @@ onBeforeUnmount(() => {
 
 <template><div ref="host" class="chart" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave" /></template>
 
-<style scoped>.chart { width: 100%; height: 100%; }</style>
+<style scoped>
+.chart {
+  width: 100%;
+  height: 100%;
+  font-size: calc(max(11px, min(.5729vw, 1.0185vh)) * var(--dashboard-font-scale));
+}
+</style>

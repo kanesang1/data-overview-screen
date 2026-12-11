@@ -71,7 +71,7 @@ const emit = defineEmits<{
 .service-image-dialog__header h3 {
   margin: 0;
   color: #fff;
-  font-size: .8333vw;
+  font-size: calc(.8333vw * var(--dashboard-font-scale));
   font-style: normal;
   font-weight: 500;
   line-height: normal;
@@ -109,7 +109,7 @@ const emit = defineEmits<{
   margin-top: .5556vh;
   overflow: hidden;
   color: rgba(255, 255, 255, .60);
-  font-size: .7292vw;
+  font-size: calc(.7292vw * var(--dashboard-font-scale));
   font-style: normal;
   font-weight: 400;
   line-height: normal;

@@ -60,18 +60,18 @@ const getTextPreview = (value: string) => {
 .asset-usage-table--without-count .scenario-column { width: 44.5%; }
 th, td { box-sizing: border-box; padding: 0 .104167vw; line-height: normal; }
 thead tr { height: 2.962963vh; background: #213354; box-shadow: 0 -.092593vh 0 0 rgba(0, 0, 0, .1) inset; }
-th { color: rgba(255, 255, 255, .6); text-align: center; font-size: .625vw; font-weight: 400; }
+th { color: rgba(255, 255, 255, .6); text-align: center; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 400; }
 th:nth-child(2), .asset-name, th:nth-child(3), .usage-count, th:nth-child(4), .application-scenario { text-align: left; }
 tbody tr { height: 4.074074vh; background: rgba(30, 63, 126, .26); box-shadow: 0 -.092593vh 0 0 rgba(255, 255, 255, .1) inset; }
-.rank-cell { color: rgba(255, 255, 255, .6); text-align: center; font-size: .625vw; font-weight: 500; }
-.rank-medal { position: relative; display: inline-block; width: 1.5625vw; height: 2.314815vh; vertical-align: middle; font-size: .625vw; font-weight: 900; text-shadow: .026042vw .046296vh 0 rgba(255, 255, 255, .7); }
+.rank-cell { color: rgba(255, 255, 255, .6); text-align: center; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 500; }
+.rank-medal { position: relative; display: inline-block; width: 1.5625vw; height: 2.314815vh; vertical-align: middle; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 900; text-shadow: .026042vw .046296vh 0 rgba(255, 255, 255, .7); }
 .rank-medal img { display: block; width: 100%; height: 100%; }
 .rank-medal > span { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: .092593vh; }
 .rank-medal--1 { color: #895000; }
 .rank-medal--2 { color: #606060; }
 .rank-medal--3 { color: #5b3717; }
-.asset-name, .application-scenario { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(255, 255, 255, .8); font-size: .625vw; font-weight: 400; }
-.usage-count { color: #1bffe1; font-size: .625vw; font-weight: 700; font-variant-numeric: tabular-nums; }
-.usage-status { text-align: center; color: rgba(255,255,255,.6); font-size: .677083vw; }
+.asset-name, .application-scenario { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(255, 255, 255, .8); font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 400; }
+.usage-count { color: #1bffe1; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.usage-status { text-align: center; color: rgba(255,255,255,.6); font-size: calc(.677083vw * var(--dashboard-font-scale)); }
 .usage-status button { margin-left: .520833vw; border: 0; padding: 0; background: transparent; color: #1bffe1; cursor: pointer; }
 </style>

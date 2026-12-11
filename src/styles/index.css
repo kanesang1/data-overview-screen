@@ -3,3 +3,13 @@
 html, body, #app { width: 100%; height: 100%; margin: 0; }
 body { min-width: 320px; min-height: 320px; overflow: hidden; }
 button, input { font: inherit; }
+
+:root { --dashboard-font-scale: 1; }
+
+@media (min-width: 1920px) and (min-height: 1080px) {
+  :root { --dashboard-font-scale: 1.12; }
+}
+
+@media (min-width: 2560px) and (min-height: 1440px) {
+  :root { --dashboard-font-scale: 1.2; }
+}

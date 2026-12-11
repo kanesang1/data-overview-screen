@@ -112,9 +112,9 @@ onBeforeUnmount(() => {
 .service-icon { position: absolute; top: .4798cqw; left: 50%; width: 5.4702cqw; height: 5.4702cqw; transform: translateX(-50%); transition: filter .25s ease, transform .25s ease; }
 .service-node:not(.is-active) .service-visual { opacity: .78; }
 .service-node.is-active .service-icon { filter: drop-shadow(0 0 .7678cqw #9cf4ff); transform: translateX(-50%) translateY(-.2879cqw); }
-.service-node .node-label { color: rgba(255,255,255,.70); font-size: 1.3436cqw; font-weight: 400; line-height: normal; }
-.service-node .node-metric b { color: #95e5ff; font-size: 1.5355cqw; font-weight: 700; }
-.service-node .node-metric small { color: rgba(255,255,255,.60); font-size: 1.1516cqw; font-weight: 400; }
+.service-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
+.service-node .node-metric b { color: #95e5ff; font-size: calc(1.5355cqw * var(--dashboard-font-scale)); font-weight: 700; }
+.service-node .node-metric small { color: rgba(255,255,255,.60); font-size: calc(1.1516cqw * var(--dashboard-font-scale)); font-weight: 400; }
 .service-node.is-active .node-label { color: #fff; font-weight: 700; }
 .service-node.has-tooltip { z-index: 50; }
 .service-node.has-tooltip :deep(.node-data-tooltip) { display: block; }

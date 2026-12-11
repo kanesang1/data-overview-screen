@@ -17,6 +17,7 @@ import foundationIconNine from '@/assets/img/center/tree/three/Vector (8).svg'
 import { dashboardLabels } from '@/config/dashboard-labels'
 import TopMetrics from './center/cards/TopMetrics.vue'
 import ApplicationLayer from './center/tree/ApplicationLayer.vue'
+import ApplicationLayerCarousel from './center/tree/ApplicationLayerCarousel.vue'
 import FoundationLayer from './center/tree/FoundationLayer.vue'
 import ServiceLayer from './center/tree/ServiceLayer.vue'
 import SourceLayer from './center/tree/SourceLayer.vue'
@@ -25,6 +26,7 @@ import {
   scenarioNodes,
 } from './center/mock-data'
 import type { MetricCard, TreeNode } from './center/types'
+import { appConfig } from '@/config/env'
 import './center/tree/tree-shared.css'
 
 const applicationNodes = ref<TreeNode[]>([])
@@ -131,7 +133,8 @@ onMounted(() => {
     <div class="architecture">
       <img class="architecture__background" :src="architectureBackground" alt="" />
       <ServiceLayer :nodes="serviceNodes" />
-      <ApplicationLayer :nodes="applicationNodes" />
+      <ApplicationLayerCarousel v-if="appConfig.applicationCarousel" :nodes="applicationNodes" />
+      <ApplicationLayer v-else :nodes="applicationNodes" />
       <FoundationLayer :scenario-nodes="scenarioNodes" :foundation-nodes="foundationNodes" />
       <SourceLayer />
     </div>

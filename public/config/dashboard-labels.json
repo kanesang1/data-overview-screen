@@ -28,7 +28,7 @@
     }
   },
   "pageHeader": {
-    "title": "数据总览",
+    "title": "某某某数据资源库",
     "platform": "管理平台"
   },
   "leftTop": {
@@ -54,8 +54,8 @@
   "rightBottom": {
     "title": "数据资产变化",
     "fieldLabels": {
-      "changeCnt": "数据容量变化",
-      "changeRate": "TB级"
+      "changeCnt": "累计数据总量",
+      "changeRate": "月增量"
     },
     "fieldUnits": {
       "changeCnt": "TB",

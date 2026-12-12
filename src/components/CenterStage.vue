@@ -55,13 +55,14 @@ const mapOverviewMetrics = (data: DataOverviewData): MetricCard[] => {
 const resolvePublicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 
 const mapPreviewNode = (item: DatasetPreviewItem, index: number, type: 1 | 2 | 3, itemCount: number): TreeNode => {
+  const label = type === 2 ? item.dataset_name.replace(/\/n|\\n|\r\n?/g, '\n') : item.dataset_name
   const node: TreeNode = {
     id: index + 1,
-    label: item.dataset_name,
+    label,
     value: String(item.dataset_cnt),
     unit: dashboardLabels.centerTree.service.fieldUnits.serviceCnt,
     tooltip: {
-      projectName: item.dataset_name,
+      projectName: type === 2 ? label.replace(/\n/g, '') : label,
       projectCount: item.dataset_cnt,
       items: Array.isArray(item.key_list)
         ? item.key_list.map(detail => ({ key: detail.key_name, value: detail.key_value }))
@@ -81,7 +82,6 @@ const mapPreviewNode = (item: DatasetPreviewItem, index: number, type: 1 | 2 | 3
     node.icon = foundationIcons[iconIndex % foundationIcons.length]
   }
   if (type === 2) {
-    node.label = node.label.replace(/\/n|\\n|\r\n?/g, '\n')
     node.url = item.url
   }
   if (type === 3) {
@@ -152,8 +152,8 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.center-stage { position: absolute; z-index: 1; top: 8.8889vh; right: 23.6979vw; bottom: 3.8889vh; left: 23.6979vw; }
+.center-stage { position: absolute; z-index: 1; top: 8.8889vh; right: calc(23.6979vw + var(--sidebar-extra-width, 0vw)); bottom: 3.8889vh; left: calc(23.6979vw + var(--sidebar-extra-width, 0vw)); }
 .center-stage:has(.tree-layer.has-active-tooltip) { z-index: 100; }
-.architecture { position: relative; width: min(54.2708vw, 96.4559vh); height: auto; aspect-ratio: 1042 / 850; margin: 1.6667vh 0 0 50%; transform: translateX(-50%); container-type: inline-size; }
+.architecture { position: relative; width: min(calc(54.2708vw - 2 * var(--sidebar-extra-width, 0vw)), 96.4559vh); height: auto; aspect-ratio: 1042 / 850; margin: 1.6667vh 0 0 50%; transform: translateX(-50%); container-type: inline-size; }
 .architecture__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
 </style>

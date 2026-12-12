@@ -15,13 +15,6 @@ const rows = computed(() => props.items.slice(0, 5))
 const crowns = [goldCrown, silverCrown, bronzeCrown]
 // 使用次数暂不展示；恢复时只需将此开关改为 true。
 const showUsageCount = false
-const textPreviewMaxLength = 13
-const getTextPreview = (value: string) => {
-  const characters = Array.from(value)
-  return characters.length > textPreviewMaxLength
-    ? `${characters.slice(0, textPreviewMaxLength).join('')}…`
-    : value
-}
 </script>
 
 <template>
@@ -39,9 +32,9 @@ const getTextPreview = (value: string) => {
               </span>
               <span v-else>{{ index + 1 }}</span>
             </td>
-            <td class="asset-name" :title="item.assetName">{{ getTextPreview(item.assetName) }}</td>
+            <td class="asset-name" :title="item.assetName"><span class="cell-text">{{ item.assetName }}</span></td>
             <td v-if="showUsageCount" class="usage-count">{{ item.usageCount }}</td>
-            <td class="application-scenario" :title="item.applicationScenarios">{{ getTextPreview(item.applicationScenarios) }}</td>
+            <td class="application-scenario" :title="item.applicationScenarios"><span class="cell-text">{{ item.applicationScenarios }}</span></td>
           </tr>
         </tbody>
       </table>
@@ -62,7 +55,7 @@ th, td { box-sizing: border-box; padding: 0 .104167vw; line-height: normal; }
 thead tr { height: 2.962963vh; background: #213354; box-shadow: 0 -.092593vh 0 0 rgba(0, 0, 0, .1) inset; }
 th { color: rgba(255, 255, 255, .6); text-align: center; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 400; }
 th:nth-child(2), .asset-name, th:nth-child(3), .usage-count, th:nth-child(4), .application-scenario { text-align: left; }
-tbody tr { height: 4.074074vh; background: rgba(30, 63, 126, .26); box-shadow: 0 -.092593vh 0 0 rgba(255, 255, 255, .1) inset; }
+tbody tr { height: 4.444444vh; background: rgba(30, 63, 126, .26); box-shadow: 0 -.092593vh 0 0 rgba(255, 255, 255, .1) inset; }
 .rank-cell { color: rgba(255, 255, 255, .6); text-align: center; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 500; }
 .rank-medal { position: relative; display: inline-block; width: 1.5625vw; height: 2.314815vh; vertical-align: middle; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 900; text-shadow: .026042vw .046296vh 0 rgba(255, 255, 255, .7); }
 .rank-medal img { display: block; width: 100%; height: 100%; }
@@ -70,8 +63,19 @@ tbody tr { height: 4.074074vh; background: rgba(30, 63, 126, .26); box-shadow: 0
 .rank-medal--1 { color: #895000; }
 .rank-medal--2 { color: #606060; }
 .rank-medal--3 { color: #5b3717; }
-.asset-name, .application-scenario { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(255, 255, 255, .8); font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 400; }
+.asset-name, .application-scenario { color: rgba(255, 255, 255, .8); font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 400; }
 .usage-count { color: #1bffe1; font-size: calc(.625vw * var(--dashboard-font-scale)); font-weight: 700; font-variant-numeric: tabular-nums; }
 .usage-status { text-align: center; color: rgba(255,255,255,.6); font-size: calc(.677083vw * var(--dashboard-font-scale)); }
 .usage-status button { margin-left: .520833vw; border: 0; padding: 0; background: transparent; color: #1bffe1; cursor: pointer; }
+.cell-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 1920px) and (min-height: 1080px) {
+  .cell-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+}
 </style>

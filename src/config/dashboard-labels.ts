@@ -52,6 +52,7 @@ export interface DashboardLabels {
       title: string
       fieldLabels: Record<'serviceDesc' | 'serviceCnt', string>
       fieldUnits: Record<'serviceCnt', string>
+      showImageDialog: boolean
       imageGalleries: Array<{
         items: Array<{
           src: string
@@ -114,6 +115,7 @@ const emptyLabels: DashboardLabels = {
       title: '',
       fieldLabels: { serviceDesc: '', serviceCnt: '' },
       fieldUnits: { serviceCnt: '' },
+      showImageDialog: true,
       imageGalleries: [],
     },
     application: {
@@ -142,7 +144,7 @@ function mergeLabels(target: Record<string, unknown>, source: Record<string, unk
       if (targetValue && typeof targetValue === 'object' && !Array.isArray(targetValue)) {
         mergeLabels(targetValue as Record<string, unknown>, value as Record<string, unknown>)
       }
-    } else if (typeof value === 'string' && key in target) {
+    } else if ((typeof value === 'string' || typeof value === 'boolean') && typeof value === typeof target[key]) {
       target[key] = value
     }
   })

@@ -10,7 +10,7 @@ import NodeDataTooltip from './components/NodeDataTooltip.vue'
 
 const props = defineProps<{ nodes: TreeNode[] }>()
 
-const applicationArc: ArcLayout = { leftStart: 14.5, leftEnd: 74, edgeTop: 23, centerTop: 31.5 }
+const applicationArc: ArcLayout = { leftStart: 13.25, leftEnd: 75.25, edgeTop: 23, centerTop: 31.5 }
 const layerElement = ref<HTMLElement | null>(null)
 const visibleCount = ref(7)
 const carouselPosition = ref(0)

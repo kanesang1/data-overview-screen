@@ -10,7 +10,7 @@ import NodeDataTooltip from './components/NodeDataTooltip.vue'
 
 defineProps<{ nodes: TreeNode[] }>()
 
-const applicationArc: ArcLayout = { leftStart: 18, leftEnd: 70, edgeTop: 23, centerTop: 31.5 }
+const applicationArc: ArcLayout = { leftStart: 13, leftEnd: 75, edgeTop: 23, centerTop: 31.5 }
 const selectedId = ref<number | null>(null)
 const navigateToNode = (node: TreeNode) => {
   if (!node.url) return

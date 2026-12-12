@@ -42,5 +42,5 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.right-sidebar { display: flex; align-items: flex-end; flex-direction: column; gap: 0; }.right-sidebar :deep(.panel-section) { width: 20.8vw; }.right-sidebar :deep(.panel-section--secondary) { width: 17.7083vw; }
+.right-sidebar { display: flex; align-items: flex-end; flex-direction: column; gap: 0; }.right-sidebar :deep(.panel-section) { width: calc(100% - .3458vw); }.right-sidebar :deep(.panel-section--secondary) { width: calc(17.7083vw + var(--sidebar-extra-width, 0vw)); }
 </style>

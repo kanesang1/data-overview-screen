@@ -96,6 +96,7 @@
       "fieldUnits": {
         "serviceCnt": "个"
       },
+      "showImageDialog": true,
       "imageGalleries": [
         {
           "items": [

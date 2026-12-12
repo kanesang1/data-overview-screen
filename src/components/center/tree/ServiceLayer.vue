@@ -13,7 +13,7 @@ import ServiceImageDialog from './components/ServiceImageDialog.vue'
 
 const props = defineProps<{ nodes: TreeNode[] }>()
 
-const serviceArc: ArcLayout = { leftStart: 25.5, leftEnd: 61.4, edgeTop: 1, centerTop: 4.95 }
+const serviceArc: ArcLayout = { leftStart: 25.5, leftEnd: 61.4, edgeTop: 3.45, centerTop: 4.95 }
 const selectedId = ref<number | null>(null)
 const tooltipId = ref<number | null>(null)
 const dialogNode = ref<TreeNode | null>(null)
@@ -52,7 +52,7 @@ const hideTooltip = () => {
 }
 
 const openGallery = (node: TreeNode) => {
-  if (node.gallery) dialogNode.value = node
+  if (dashboardLabels.centerTree.service.showImageDialog && node.gallery) dialogNode.value = node
 }
 
 const closeGallery = () => {
@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
       :style="getArcStyle(index, nodes.length, serviceArc)"
       type="button"
       :aria-pressed="selectedId === node.id"
-      :aria-haspopup="node.gallery ? 'dialog' : undefined"
+      :aria-haspopup="dashboardLabels.centerTree.service.showImageDialog && node.gallery ? 'dialog' : undefined"
       @mouseenter="showTooltip(node.id)"
       @mouseleave="hideTooltip"
       @focus="showTooltip(node.id)"
@@ -112,8 +112,9 @@ onBeforeUnmount(() => {
 .service-icon { position: absolute; top: .4798cqw; left: 50%; width: 5.4702cqw; height: 5.4702cqw; transform: translateX(-50%); transition: filter .25s ease, transform .25s ease; }
 .service-node:not(.is-active) .service-visual { opacity: .78; }
 .service-node.is-active .service-icon { filter: drop-shadow(0 0 .7678cqw #9cf4ff); transform: translateX(-50%) translateY(-.2879cqw); }
-.service-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
-.service-node .node-metric b { color: #95e5ff; font-size: calc(1.5355cqw * var(--dashboard-font-scale)); font-weight: 700; }
+.service-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; }
+.service-node .node-metric { margin-top: .048cqw; font-size: calc(1.5355cqw * var(--dashboard-font-scale)); }
+.service-node .node-metric b { color: #95e5ff; font-weight: 700; }
 .service-node .node-metric small { color: rgba(255,255,255,.60); font-size: calc(1.1516cqw * var(--dashboard-font-scale)); font-weight: 400; }
 .service-node.is-active .node-label { color: #fff; font-weight: 700; }
 .service-node.has-tooltip { z-index: 50; }

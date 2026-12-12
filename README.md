@@ -57,6 +57,23 @@ host.docker.internal:8080
 
 如果后端地址不同，部署前修改 `deploy/nginx.windows.conf` 中的 `server`。
 
+Windows Docker 部署时会把站点和配置复制到容器内。升级前请备份并保留现场的 `config/dashboard-labels.json` 和 `deploy/nginx.windows.conf`。修改后重新执行上面的离线部署命令，单独重启容器不会同步文件。
+
+### 无响应时排查
+
+重启 Docker Desktop 前记录故障时间、停止命令的完整报错和以下输出。按实际端口调整 URL。若某条命令卡住，按 Ctrl+C 后继续。
+
+```powershell
+docker version
+docker inspect --format '{{json .State}}' data-overview-offline
+docker top data-overview-offline -eo pid,ppid,stat,comm
+docker logs --timestamps --tail 50 data-overview-offline
+curl.exe --max-time 5 http://localhost/health
+curl.exe --max-time 5 -I http://localhost/index.html
+```
+
+进程状态 Z 表示僵尸，D 表示不可中断等待。若 Docker 服务端也不响应，请保留 Docker Desktop 诊断日志。健康检查只检测静态首页，标记 unhealthy 不会自动重启容器。重启 Docker Desktop 会影响其他容器。
+
 ### 常用命令
 
 ```powershell

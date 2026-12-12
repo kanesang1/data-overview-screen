@@ -78,18 +78,43 @@ try {
     if ($platform -ne "linux/$arch") { throw "Image platform mismatch: $platform" }
     $imageId = Invoke-Docker -DockerArgs @('image', 'inspect', '--format', '{{.Id}}', $image)
     Write-Host '[2/4] Checking Nginx configuration...'
-    Invoke-Docker -DockerArgs @('run', '--pull=never', '--rm', '--entrypoint', 'nginx', '-v', "${config}:/etc/nginx/conf.d/default.conf:ro", $imageId, '-t')
-    if ($existing) {
-        Invoke-Docker -DockerArgs @('stop', '--time', '30', $Name)
-        Invoke-Docker -DockerArgs @('rm', $Name)
+    $check = Invoke-Docker -DockerArgs @('create', '--pull=never', '--entrypoint', 'nginx', $imageId, '-t')
+    try {
+        Invoke-Docker -DockerArgs @('cp', $config, "${check}:/etc/nginx/conf.d/default.conf")
+        Invoke-Docker -DockerArgs @('start', '-a', $check)
+        if ((Invoke-Docker -DockerArgs @('inspect', '--format', '{{.State.ExitCode}}', $check)) -ne '0') { throw 'Invalid nginx configuration.' }
+    } finally {
+        Invoke-DockerUnchecked -DockerArgs @('rm', $check) | Out-Null
     }
-    Write-Host '[3/4] Starting dashboard...'
-    Invoke-Docker -DockerArgs @('run', '--pull=never', '-d', '--name', $Name, '--label', 'data-overview.offline=true', '--restart', 'unless-stopped', '--log-opt', 'max-size=10m', '--log-opt', 'max-file=3', '-p', "${Port}:${containerPort}", '--entrypoint', 'nginx', '-v', "${root}:/usr/share/nginx/html:ro", '-v', "${config}:/etc/nginx/conf.d/default.conf:ro", $imageId, '-g', 'daemon off;')
+    Write-Host '[3/4] Preparing dashboard...'
+    $probe = "wget -q -T 3 -O /dev/null http://127.0.0.1:$containerPort/index.html || exit 1"
+    $candidate = Invoke-Docker -DockerArgs @(
+        'create', '--pull=never', '--init', '--stop-signal', 'SIGTERM', '--stop-timeout', '30',
+        '--health-cmd', $probe, '--health-interval', '30s', '--health-timeout', '5s', '--health-retries', '3',
+        '--label', 'data-overview.offline=true', '--restart', 'unless-stopped',
+        '--log-opt', 'max-size=10m', '--log-opt', 'max-file=3', '-p', "${Port}:${containerPort}",
+        '--entrypoint', 'nginx', $imageId, '-g', 'daemon off;'
+    )
+    try {
+        Invoke-Docker -DockerArgs @('cp', $config, "${candidate}:/etc/nginx/conf.d/default.conf")
+        foreach ($item in @('index.html', 'assets', 'config', 'service-details')) {
+            Invoke-Docker -DockerArgs @('cp', (Join-Path $root $item), "${candidate}:/usr/share/nginx/html/")
+        }
+        if ($existing) {
+            Invoke-Docker -DockerArgs @('stop', '--time', '30', $Name)
+            Invoke-Docker -DockerArgs @('rm', $Name)
+        }
+        Invoke-Docker -DockerArgs @('rename', $candidate, $Name)
+    } catch {
+        Invoke-DockerUnchecked -DockerArgs @('rm', $candidate) | Out-Null
+        throw
+    }
+    Invoke-Docker -DockerArgs @('start', $Name)
     Write-Host '[4/4] Checking startup...'
     for ($attempt = 0; $attempt -lt 20; $attempt++) {
         $running = Invoke-Docker -DockerArgs @('inspect', '--format', '{{.State.Running}}', $Name)
         if ($running -ne 'true') { break }
-        Invoke-DockerUnchecked -DockerArgs @('exec', $Name, 'sh', '-c', 'for path in /health / /config/dashboard-labels.json; do wget -q -O /dev/null "http://127.0.0.1:$1$path" || exit 1; done', 'sh', "$containerPort")
+        Invoke-DockerUnchecked -DockerArgs @('exec', $Name, 'sh', '-c', 'for path in /health / /config/dashboard-labels.json; do wget -q -T 3 -O /dev/null "http://127.0.0.1:$1$path" || exit 1; done', 'sh', "$containerPort")
         if ($LASTEXITCODE -eq 0) {
             Write-Host "Deployment ready: http://localhost:$Port/ (backend authentication/data checked separately)."
             exit 0

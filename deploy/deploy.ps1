@@ -30,8 +30,15 @@ function Pull-Image {
     }
     return $false
 }
+$deploymentLock = $null
+$locked = $false
 try {
     if ($env:OS -ne 'Windows_NT') { throw 'On Linux use sh start.sh.' }
+    # Serialize replacements across copies of the package in this Windows session.
+    $deploymentLock = [System.Threading.Mutex]::new($false, 'Local\DataOverviewOfflineDeploy')
+    try { $locked = $deploymentLock.WaitOne(0) }
+    catch [System.Threading.AbandonedMutexException] { $locked = $true }
+    if (-not $locked) { throw 'Another dashboard deployment is running. Wait for it to finish.' }
     if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw 'Install Docker Desktop and start its Linux engine first.' }
     $info = (Invoke-Docker -DockerArgs @('info', '--format', '{{json .}}')) | ConvertFrom-Json
     if ($info.OSType -ne 'linux') { throw 'Switch Docker Desktop to Linux containers; Windows containers cannot load these images.' }
@@ -78,7 +85,9 @@ try {
     if ($platform -ne "linux/$arch") { throw "Image platform mismatch: $platform" }
     $imageId = Invoke-Docker -DockerArgs @('image', 'inspect', '--format', '{{.Id}}', $image)
     Write-Host '[2/4] Checking Nginx configuration...'
-    $check = Invoke-Docker -DockerArgs @('create', '--pull=never', '--entrypoint', 'nginx', $imageId, '-t')
+    # Resolve the Desktop host even when Docker DNS cannot forward queries.
+    $hostMapping = 'host.docker.internal:host-gateway'
+    $check = Invoke-Docker -DockerArgs @('create', '--pull=never', '--add-host', $hostMapping, '--entrypoint', 'nginx', $imageId, '-t')
     try {
         Invoke-Docker -DockerArgs @('cp', $config, "${check}:/etc/nginx/conf.d/default.conf")
         Invoke-Docker -DockerArgs @('start', '-a', $check)
@@ -89,7 +98,7 @@ try {
     Write-Host '[3/4] Preparing dashboard...'
     $probe = "wget -q -T 3 -O /dev/null http://127.0.0.1:$containerPort/index.html || exit 1"
     $candidate = Invoke-Docker -DockerArgs @(
-        'create', '--pull=never', '--init', '--stop-signal', 'SIGTERM', '--stop-timeout', '30',
+        'create', '--pull=never', '--add-host', $hostMapping, '--init', '--stop-signal', 'SIGTERM', '--stop-timeout', '30',
         '--health-cmd', $probe, '--health-interval', '30s', '--health-timeout', '5s', '--health-retries', '3',
         '--label', 'data-overview.offline=true', '--restart', 'unless-stopped',
         '--log-opt', 'max-size=10m', '--log-opt', 'max-file=3', '-p', "${Port}:${containerPort}",
@@ -101,7 +110,7 @@ try {
             Invoke-Docker -DockerArgs @('cp', (Join-Path $root $item), "${candidate}:/usr/share/nginx/html/")
         }
         if ($existing) {
-            Invoke-Docker -DockerArgs @('stop', '--time', '30', $Name)
+            Invoke-Docker -DockerArgs @('stop', '--timeout', '30', $Name)
             Invoke-Docker -DockerArgs @('rm', $Name)
         }
         Invoke-Docker -DockerArgs @('rename', $candidate, $Name)
@@ -127,4 +136,7 @@ try {
 } catch {
     Write-Host "Deployment failed: $($_.Exception.Message)" -ForegroundColor Red
     exit 1
+} finally {
+    if ($locked) { $deploymentLock.ReleaseMutex() }
+    if ($deploymentLock) { $deploymentLock.Dispose() }
 }

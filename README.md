@@ -37,13 +37,17 @@ npm run package
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Mode offline -Port 80
 ```
 
-如果 80 端口被占用，改用：
+重复更新同一实例时，保持容器名和端口不变，直接再次执行上面的命令即可。脚本会检查配置、准备新容器，再停止并删除带有本项目部署标签的同名旧容器，切换期间会短暂中断。无需手动停止旧容器。同一 Windows 会话中请等上一次部署结束，重复并发启动会被拒绝。若停止失败，请先按下文采集日志。
+
+如果 80 端口已被其他服务占用，改用：
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Mode offline -Port 8088
 ```
 
 然后访问 `http://localhost/` 或 `http://localhost:8088/`。
+
+默认容器名为 `data-overview-offline`。只改端口仍会替换同名实例。要同时运行第二套，请同时指定不同的名称和空闲端口，例如 `-Name dashboard-second -Port 8088`。不同名称不能共用同一个宿主机端口。
 
 离线 Nginx 镜像已放在 `dist/images/`，启动脚本会自动校验并导入，不会访问外网。
 
@@ -55,7 +59,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1 -Mode offlin
 host.docker.internal:8080
 ```
 
-如果后端地址不同，部署前修改 `deploy/nginx.windows.conf` 中的 `server`。
+脚本在配置检查和运行容器时都用 Docker 的 `host-gateway` 映射 `host.docker.internal`，避免离线时因该名称解析失败导致 Nginx 启动失败。离线模式只使用本地镜像，仍需保证后端可达。若后端地址不同，部署前修改 `deploy/nginx.windows.conf` 中的 `server`。自定义域名需要可用的内网 DNS。
 
 Windows Docker 部署时会把站点和配置复制到容器内。升级前请备份并保留现场的 `config/dashboard-labels.json` 和 `deploy/nginx.windows.conf`。修改后重新执行上面的离线部署命令，单独重启容器不会同步文件。
 

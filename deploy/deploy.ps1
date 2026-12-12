@@ -79,9 +79,12 @@ try {
     $imageId = Invoke-Docker -DockerArgs @('image', 'inspect', '--format', '{{.Id}}', $image)
     Write-Host '[2/4] Checking Nginx configuration...'
     Invoke-Docker -DockerArgs @('run', '--pull=never', '--rm', '--entrypoint', 'nginx', '-v', "${config}:/etc/nginx/conf.d/default.conf:ro", $imageId, '-t')
-    if ($existing) { Invoke-Docker -DockerArgs @('rm', '-f', $Name) }
+    if ($existing) {
+        Invoke-Docker -DockerArgs @('stop', '--time', '30', $Name)
+        Invoke-Docker -DockerArgs @('rm', $Name)
+    }
     Write-Host '[3/4] Starting dashboard...'
-    Invoke-Docker -DockerArgs @('run', '--pull=never', '-d', '--name', $Name, '--label', 'data-overview.offline=true', '--restart', 'unless-stopped', '-p', "${Port}:${containerPort}", '--entrypoint', 'nginx', '-v', "${root}:/usr/share/nginx/html:ro", '-v', "${config}:/etc/nginx/conf.d/default.conf:ro", $imageId, '-g', 'daemon off;')
+    Invoke-Docker -DockerArgs @('run', '--pull=never', '-d', '--name', $Name, '--label', 'data-overview.offline=true', '--restart', 'unless-stopped', '--log-opt', 'max-size=10m', '--log-opt', 'max-file=3', '-p', "${Port}:${containerPort}", '--entrypoint', 'nginx', '-v', "${root}:/usr/share/nginx/html:ro", '-v', "${config}:/etc/nginx/conf.d/default.conf:ro", $imageId, '-g', 'daemon off;')
     Write-Host '[4/4] Checking startup...'
     for ($attempt = 0; $attempt -lt 20; $attempt++) {
         $running = Invoke-Docker -DockerArgs @('inspect', '--format', '{{.State.Running}}', $Name)
@@ -93,6 +96,7 @@ try {
         }
         Start-Sleep -Seconds 1
     }
+    Invoke-DockerUnchecked -DockerArgs @('inspect', '--format', 'status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}} restarts={{.RestartCount}} error={{.State.Error}}', $Name)
     Invoke-DockerUnchecked -DockerArgs @('logs', '--tail', '50', $Name)
     throw 'Startup check failed.'
 } catch {

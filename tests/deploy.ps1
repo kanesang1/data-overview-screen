@@ -17,8 +17,8 @@ function global:docker {
     switch ($args[0]) {
         info { '{"OSType":"linux","Architecture":"amd64"}' }
         context { 'npipe:////./pipe/dockerDesktopLinuxEngine' }
-        container { if ($Case -ne 'foreign') { $global:LASTEXITCODE = 1 } }
-        inspect { if (($args -join ' ') -like '*Labels*') { '{}' } else { 'true' } }
+        container { if ($Case -notin 'foreign', 'existing') { $global:LASTEXITCODE = 1 } }
+        inspect { if (($args -join ' ') -like '*Labels*') { if ($Case -eq 'existing') { '{"data-overview.offline":"true"}' } else { '{}' } } else { 'true' } }
         pull {
             if ($Case -in 'fallback', 'online-fail') { $global:LASTEXITCODE = 1 }
             if ($Case -eq 'ecr' -and ($args -join ' ') -notlike '*public.ecr.aws*') { $global:LASTEXITCODE = 1 }
@@ -44,6 +44,8 @@ function Check-Case([string]$Case, [string]$Mode, [bool]$Pass) {
 }
 Check-Case offline offline $true
 if ($trace -match '(?m)^pull ' -or $trace -notmatch '(?m)^load ') { throw 'Offline used network or skipped load' }
+Check-Case existing offline $true
+if ($trace -notmatch '(?m)^stop --time 30 data-overview-offline\s+rm data-overview-offline\s+run ' -or $trace -match 'rm -f') { throw 'Expected graceful replacement' }
 Check-Case fallback auto $true
 if ($trace -notmatch '(?m)^load ') { throw 'Auto did not fall back' }
 Check-Case ecr auto $true

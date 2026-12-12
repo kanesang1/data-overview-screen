@@ -19,6 +19,16 @@ const sourceDefinitions: Array<{ key: keyof DataSourceData; label: string }> = [
 ]
 const nodes = ref<TreeNode[]>(sourceDefinitions.map((item, index) => ({ id: index + 1, label: item.label, value: '--', unit: dashboardLabels.centerTree.source.fieldUnit })))
 const selectedId = ref<number | null>(null)
+const sourceFormatter = new Intl.NumberFormat('zh-CN', {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+})
+
+function formatSourceValue(value: number | string | null | undefined) {
+  if (value == null || String(value).trim() === '') return '--'
+  const amount = Number(value)
+  return Number.isFinite(amount) ? sourceFormatter.format(amount) : '--'
+}
 
 onMounted(async () => {
   try {
@@ -27,7 +37,7 @@ onMounted(async () => {
     nodes.value = sourceDefinitions.map((item, index) => ({
       id: index + 1,
       label: item.label,
-      value: String(response.data[item.key]),
+      value: formatSourceValue(response.data[item.key]),
       unit: dashboardLabels.centerTree.source.fieldUnit,
     }))
   } catch (error) {
@@ -56,7 +66,8 @@ onMounted(async () => {
         <img class="source-orb-background source-orb-background--default" :src="sourceOrbDefault" alt="" />
         <img class="source-orb-background source-orb-background--active" :src="sourceOrbActive" alt="" />
         <span class="source-orb-active-core"><img :src="sourceOrbActive" alt="" /></span>
-        <b>{{ node.value }}</b><small>{{ node.unit }}</small>
+        <b :style="{ '--digits': node.value?.length }">{{ node.value }}</b>
+        <small>{{ node.unit }}</small>
       </span>
       <span class="node-label">{{ node.label }}</span>
     </button>
@@ -80,12 +91,12 @@ onMounted(async () => {
 .source-orb-background--active { width: 10.5566cqw; height: 10.5566cqw; opacity: 0; }
 .source-orb-active-core { position: absolute; z-index: 1; top: 50%; left: 50%; width: 8.4453cqw; height: 8.4453cqw; overflow: hidden; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; transition: opacity .12s ease; }
 .source-orb-active-core img { position: absolute; top: 50%; left: 50%; width: 14.4914cqw; height: 14.4914cqw; max-width: none; transform: translate(-50%, -50%); object-fit: contain; }
-.source-orb b { position: relative; z-index: 2; color: rgba(255,255,255,.80); text-align: center; font-size: calc(1.7274cqw * var(--dashboard-font-scale)); font-weight: 700; line-height: normal; }
+.source-orb b { position: relative; z-index: 2; color: rgba(255,255,255,.80); text-align: center; white-space: nowrap; font-size: min(calc(1.7274cqw * var(--dashboard-font-scale)), calc(9cqw / var(--digits, 2))); font-weight: 700; line-height: normal; }
 .source-orb small { position: relative; z-index: 2; color: rgba(255,255,255,.70); font-size: calc(1.1516cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
 .source-node .node-label { color: rgba(255,255,255,.70); font-size: calc(1.3436cqw * var(--dashboard-font-scale)); font-weight: 400; line-height: normal; }
 .source-node.is-active .source-orb-background--default { opacity: 0; }
 .source-node.is-active .source-orb-background--active, .source-node.is-active .source-orb-active-core { opacity: 1; }
-.source-node.is-active .source-orb b { color: #fff; font-size: calc(1.9194cqw * var(--dashboard-font-scale)); }
+.source-node.is-active .source-orb b { color: #fff; font-size: min(calc(1.9194cqw * var(--dashboard-font-scale)), calc(10cqw / var(--digits, 2))); }
 .source-node.is-active .node-label { color: #fff; font-weight: 700; }
 @keyframes source-orb-breathe {
   0%, 100% { transform: translateY(.2879cqw) scale(.985); }

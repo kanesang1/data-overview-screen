@@ -21,7 +21,7 @@ const trendOption = shallowRef<EChartsOption>({
   xAxis: { type: 'category', data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'], axisLine: { lineStyle: { color: '#526274' } }, axisLabel: { color: '#8ca0b4', fontSize: 10 } },
   yAxis: [
     { type: 'value', axisLine: { lineStyle: { color: 'rgba(255, 255, 255, .40)' } }, axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 11, fontWeight: 400 }, splitLine: { interval: (index: number) => index !== 0, lineStyle: { color: 'rgba(255, 255, 255, .40)', type: 'solid' } } },
-    { type: 'value', axisLabel: { color: 'rgba(255, 255, 255, .40)', fontSize: 10, formatter: (value: number) => `${value}${dashboardLabels.rightBottom.fieldUnits.changeRate}` }, splitLine: { show: false } },
+    { type: 'value', axisLabel: { show: false, color: 'rgba(255, 255, 255, .40)', fontSize: 10, formatter: (value: number) => `${value}${dashboardLabels.rightBottom.fieldUnits.changeRate}` }, splitLine: { show: false } },
   ],
   series: [
     { name: labels.dataVolume, type: 'bar', data: [], tooltip: { valueFormatter: value => `${value} ${dashboardLabels.rightBottom.fieldUnits.changeCnt}` }, barWidth: '32%', itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#117fec' }, { offset: 1, color: 'rgba(17, 127, 236, .2)' }]) } },
